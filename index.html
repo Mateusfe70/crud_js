@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício Prática 3</title>
+</head>
+<body>
+    <script>
+        // "CAIXA DE ITENS"
+        let itens = [];
+        let opcao = "";
+        // AQUI FICA GUARDADO TUDO QUE O USUÁRIO ADICIONA
+        //-----------------//----------------------//
+        
+        //FUNÇAO PARA MOSTRAR O MENU DE ITENS
+        function adicionarItens(){
+            let  novoItem = prompt("Digite o nome do item que deseja adicionar :");
+            if (novoItem !== "" ){
+                itens.push(novoItem); // ADICIONA NO FINAL DO ARRAY
+                alert("Item adicionado ! ")
+            }
+            else {
+                alert ("você nnão digitou nada !")
+            }
+
+        }
+         
+        // FUNÇÃO PARA MOSTRAR OS ITENS
+
+        function mostrarItens (){
+            if (itens.length === 0){
+                alert ("Nenhum item cadastrado !")
+            }
+            else {
+                alert ("Item cadastrado " + itens);
+            }
+        }
+        // FUNÇÃO PARA ATUALIZAR ITENS
+
+        function atualizarItens (){
+              if (itens.length === 0){
+                alert ("Não há itens para atualizar !")
+            }
+            else {
+                let itemAntigo = prompt("Digite o item que deseja mudar ! ");
+                let achou = false; // PARA SABERMOS SE O ITEM FOI ENCONTRADO
+
+                for(let i = 0; i < itens.length; i++) {
+                    if(itens[i] === itemAntigo) {
+                        let novoItem = prompt("Digite o nome do novo item !");
+                        itens[i] = novoItem;
+                        alert ("Item atualizado com sucesso ! ")
+                        achou = true;
+                        break; // PARA QUEBRAR O LOOP QUANDO ENCONTRAR 
+                    }
+                }
+                if ( achou === false){
+                    alert("Esse item não foi encontrado ! ")
+                }
+            }
+        }
+
+        //FUNÇÃO PARA REMOVER ITENS 
+
+        function removerItens(){
+            if (itens.length === 0) {
+                alert (" Não há itens para remover !");
+            }
+            else {
+                let escolha = prompt(" Digite 1 para remover o primeiro item ou 2 para remover o ultimo item :");
+
+                if (escolha === "1"){
+                    itens.shift();     // REMOVE O PRIMEIRO ITEM
+                    alert ("Primeiro item removido !");
+                }
+                else if (escolha === 2){
+                    itens.pop();       // REMOVE O SEGUNDO ITEM
+                    alert(" O segundo item foi removido !");
+                }
+                else {
+                    alert("Opçao inválida ");
+                }
+            }
+        }
+        // MENU DO SISTEMA 
+
+        //while (opcao === "5" ){
+        do{
+            opcao = prompt(`Escolha uma opção :` + `1 adicionar item ` + `2 mostrar itens `   +  ` 3 atualizar itens `  +  `4 remover itens ` + `5 sair`);
+
+            if (opcao === "1"){
+                adicionarItens ();
+            } else if (opcao === "2"){
+                mostrarItens ();
+            } else if(opcao === "3"){
+                atualizarItens ();
+            } else if(opcao === "4"){
+                removerItens ();
+            } else if(opcao === "5"){ 
+                alert("Saindo do sistema... ");    
+            } else {
+                alert ("Opção inválida, escolha novamente ! ")
+            }
+        } while (opcao !== "5" );
+        
+
+    </script>
+</body>
+</html>
